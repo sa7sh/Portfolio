@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+html {
+  /* keep auto so programmatic scrollTo({behavior:'instant'}) isn't fought by smooth-scroll */
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Cinematic grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* ─── Page Transition Curtain ─────────────────────────────── */
+
+/* Phase 1: dark panel rises from bottom, covering old page */
+@keyframes curtain-enter {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0%);   }
+}
+
+/* Phase 2: dark panel pulls upward off screen, revealing new page */
+@keyframes curtain-exit {
+  from { transform: translateY(0%);    }
+  to   { transform: translateY(-100%); }
+}
+
+/* Indigo accent stripe that rides along the top edge of the curtain */
+@keyframes stripe-enter {
+  from { transform: translateY(calc(100vh + 4px)); }
+  to   { transform: translateY(4px); }
+}
+@keyframes stripe-exit {
+  from { transform: translateY(4px);            }
+  to   { transform: translateY(calc(-100vh));   }
+}
+
+.curtain-entering {
+  animation: curtain-enter 0.45s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.curtain-exiting {
+  animation: curtain-exit 0.55s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.stripe-entering {
+  animation: stripe-enter 0.45s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.stripe-exiting {
+  animation: stripe-exit 0.55s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* ─── New page content entrance ──────────────────────────── */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.page-enter {
+  animation: page-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
