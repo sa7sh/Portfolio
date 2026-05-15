@@ -10,11 +10,11 @@ const setupAdmin = async () => {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB Connected');
 
-    const adminEmail = 'admin@portfolio.com';
+    const adminUsername = 'admin';
     const adminPassword = 'adminpassword123'; // Temporary password
 
     // Check if admin already exists
-    const existingAdmin = await User.findOne({ email: adminEmail });
+    const existingAdmin = await User.findOne({ username: adminUsername });
     if (existingAdmin) {
       console.log('Admin user already exists. Resetting password...');
       existingAdmin.password = adminPassword;
@@ -25,13 +25,13 @@ const setupAdmin = async () => {
 
     const admin = await User.create({
       name: 'Admin',
-      email: adminEmail,
+      username: adminUsername,
       password: adminPassword,
       role: 'admin' // Ensure role is admin
     });
 
     console.log('Admin user created successfully!');
-    console.log('Email:', adminEmail);
+    console.log('Username:', adminUsername);
     console.log('Password:', adminPassword);
     
     process.exit(0);

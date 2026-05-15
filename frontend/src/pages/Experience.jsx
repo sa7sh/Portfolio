@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 
 export default function Experience() {
@@ -261,12 +262,12 @@ export default function Experience() {
           <p className="text-xl text-neutral-600 mb-12">
             I'm open to full-time opportunities, internships, and freelance projects.
           </p>
-          <a
-            href="/contact"
+          <Link
+            to="/contact"
             className="inline-block px-12 py-5 bg-indigo-600 text-white text-lg font-semibold hover:bg-indigo-700 transition-colors"
           >
             Get in Touch
-          </a>
+          </Link>
         </div>
       </section>
 

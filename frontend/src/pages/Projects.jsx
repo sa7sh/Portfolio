@@ -41,9 +41,9 @@ export default function Projects() {
       description: 'A custom-built content management system for my personal portfolio and blog. Features include JWT authentication, a rich text editor with Markdown support, image uploads, and a complete admin dashboard for managing blog posts.',
       longDescription: 'Built from scratch to demonstrate full-stack capabilities without relying on WordPress or other CMS platforms. The admin panel includes draft/publish workflows, WYSIWYG editing, and real-time preview.',
       tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'TailwindCSS'],
-      github: 'https://github.com/yourusername/portfolio-cms',
+      github: 'https://github.com/sa7sh/Portfolio',
       demo: '#',
-      status: 'In Progress',
+      status: 'Completed',
       category: 'Full-Stack',
     },
     {
